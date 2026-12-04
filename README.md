@@ -1,6 +1,6 @@
 # ADP Node.js SDK
 
-服务端 Node.js 客户端，按 ADP OpenAPI 提供文档处理、文件上传、应用管理、人机协同、Webhook 和账号共 36 项操作。SDK 可独立用于业务逻辑，也可在业务服务中挂载统一查看接口，为 [adp-viewer-js](../adp-viewer-js/README.md) 提供原文、Markdown 和抽取结果。两种用法可以同时使用。
+服务端 Node.js 客户端，按 ADP OpenAPI 提供文档处理、文件上传、应用管理、人机协同、Webhook 和账号共 36 项操作。SDK 可独立用于业务逻辑，也可在业务服务中挂载统一查看接口，为 `adp-viewer-js` 提供原文、Markdown 和抽取结果。两种用法可以同时使用。
 
 ## 环境与安装
 
@@ -11,13 +11,13 @@
 在业务项目中安装本地目录：
 
 ```bash
-npm install /path/to/adp-sdk/nodejs
+npm install /path/to/adp-sdk-nodejs
 ```
 
 也可以先生成分发包，再交给业务项目安装：
 
 ```bash
-# 在 adp-sdk/nodejs 目录执行
+# 在本仓库根目录执行
 npm pack
 # 在业务项目目录执行，路径替换为上一步生成的文件
 npm install /path/to/laiye-adp-sdk-0.1.0-beta.1.tgz
@@ -223,7 +223,7 @@ HTTP 错误、非成功业务码、无效响应，以及传输中断会抛出 `A
 
 ## 公开方法清单
 
-以下方法均返回 `Promise`。请求体和查询参数按对应 [OpenAPI](../../api-reference/adp-api.yaml) 填写；SDK 不执行完整 JSON Schema 校验。
+以下方法均返回 `Promise`。请求体和查询参数按对应 [OpenAPI](https://adp-doc.laiye.com/api-reference/adp-api.yaml) 填写；SDK 不执行完整 JSON Schema 校验。
 
 | 分组 | 方法 | 作用 |
 | --- | --- | --- |
@@ -384,7 +384,7 @@ await sdk({ version: 1, action: 'review.submit',
 
 `authorize` 未通过时返回 404；缺少登录主体时返回 401；请求版本、动作或引用不合法时返回 400。原文件/分页图 GET 不由分发器代理，宿主需单独提供并校验权限。
 
-把 [adp-viewer-js](../adp-viewer-js/) 发布文件作为同源静态资源，然后在普通 HTML 使用：
+把 `adp-viewer-js` 发布文件作为同源静态资源，然后在普通 HTML 使用：
 
 ```html
 <script type="module" src="/adp-viewer-js/document-viewer.js"></script>
@@ -397,21 +397,19 @@ await sdk({ version: 1, action: 'review.submit',
 </script>
 ```
 
-组件的配色、自定义按钮、翻页、缩放、适宽方法和事件，见[前端组件 README](../adp-viewer-js/README.md)。它们在浏览器本地操作，不会重新提交收费任务。
+组件的配色、自定义按钮、翻页、缩放、适宽方法和事件，见 `adp-viewer-js/README.md`。它们在浏览器本地操作，不会重新提交收费任务。
 
 ### PDF 与定位边界
 
 当前 Node.js 内置 `normalizeViewerResult` 会归一化单页图片的定位；需要同时提供匹配图片的 `width`、`height`。默认 PDF 适配提供全文/字段和页级导航，不自动读取或生成分页图片，也不保证 PDF 的精确区域高亮。
 
-需要多页 PDF 精确联动时，用自定义 `resolve` 返回 [统一查看结果契约](../contracts/viewer-result.schema.json)：为每页提供匹配的 `pages[].preview`、实际宽高，以及对应来源的归一化 `polygon`；所有图片仍通过业务服务同源提供。不要用 PDF 物理页尺寸代替抽取坐标对应的图片像素尺寸。`normalizeViewerResult` 不包含 PDF 懒转换或自动下载图片的机制。
+需要多页 PDF 精确联动时，用自定义 `resolve` 返回 [统一查看结果契约](contracts/viewer-result.schema.json)：为每页提供匹配的 `pages[].preview`、实际宽高，以及对应来源的归一化 `polygon`；所有图片仍通过业务服务同源提供。不要用 PDF 物理页尺寸代替抽取坐标对应的图片像素尺寸。`normalizeViewerResult` 不包含 PDF 懒转换或自动下载图片的机制。
 
 ## 本地验证
 
 ```bash
-# 在 adp-sdk/nodejs 目录执行；不调用线上服务
+# 在本仓库根目录执行；不调用线上服务
 npm test
-# 在仓库根目录检查三种 SDK 的接口清单
-python adp-sdk/contracts/generate_operations.py --check
 ```
 
-前后端完整可运行案例位于 [adp-viewer-js/examples/python-html](../adp-viewer-js/examples/python-html/)。该案例用 Python 业务服务说明同源接入关系；Node.js 应按上述分发器接口接入自己的 HTTP 服务。
+前后端完整可运行案例位于 `adp-viewer-js/examples/python-html/`。该案例用 Python 业务服务说明同源接入关系；Node.js 应按上述分发器接口接入自己的 HTTP 服务。
