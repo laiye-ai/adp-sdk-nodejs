@@ -242,12 +242,12 @@ The SDK also exports the following top-level methods.
 
 See the [TypeScript declarations](src/index.d.ts) for method signatures. Request and response bodies use the OpenAPI JSON fields.
 
-## Use the SDK with adp-viewer-js
+## Frontend components
 
 ### Request flow
 
 ```text
-Browser running adp-viewer-js
+Document viewer or collaboration review in the browser
   └─ Same-origin POST /adp-sdk and GET for the original file or page images
        └─ Application service checks the session and document or task permissions, then calls the viewer dispatcher
             └─ Node.js SDK → ADP OpenAPI
@@ -357,8 +357,6 @@ await sdk({ version: 1, action: 'review.submit',
 
 A custom `resolve` callback also receives review actions. Validate the task state, field types, and submitted content in that callback. The dispatcher still enforces read and submit permissions and rejects concurrent submissions for the same task within the instance.
 
-Use `<adp-collaboration-review endpoint="/adp-sdk" transport="sdk"></adp-collaboration-review>` in the frontend and call `review.load(taskId)`. The component loads and submits reviews through these actions, then queries the result after submission. Dispatch the same route to `sdk`.
-
 `reviewPreview` may return `{preview, pages, documentPreview}`. Use `preview` for a same-origin PDF, PNG, or JPEG source. Each entry in `pages` describes an image matching the document page and its coordinates, with `page`, `width`, `height`, and `preview`. For Excel or Markdown, supply `documentPreview: {kind: 'spreadsheet'|'markdown', url, name}`. An Excel URL must return a spreadsheet manifest compatible with the component. Any embedded image URLs must also use authorized, same-origin routes. Review fields remain visible and editable without previews. Original documents and precise highlights require matching resources. The host implements `taskAccess`, `taskFiles`, and the resource GET routes.
 
 ### HTTP routes and browser integration
@@ -367,24 +365,39 @@ Use `<adp-collaboration-review endpoint="/adp-sdk" transport="sdk"></adp-collabo
 | --- | --- |
 | `POST /adp-sdk` | Decode the JSON and identify the authenticated principal. Call the dispatcher and write the JSON response using `{ status, body }`. |
 | `GET /adp-sdk?asset=<id>` or a custom file route | Check the user’s permission for the file or task and return the file bytes with the correct `Content-Type` |
-| `GET /adp-viewer-js/*` | Serve the component’s static files, including its relative imports and stylesheets |
 
 Access denied by `authorize` returns 404. A missing principal returns 401. Invalid request versions, actions, or references return 400. The host serves original files and page images through separate GET routes and checks access on each request.
 
-Serve the `adp-viewer-js` package files as same-origin static assets, then use the component in HTML.
+Install the library in your frontend project using a bundler such as Vite.
+
+```sh
+npm install @laiye-adp/web-components
+```
+
+On the document viewer page, import `document-viewer` and pass the result reference from your backend to `load(ref)`.
 
 ```html
-<script type="module" src="/adp-viewer-js/document-viewer.js"></script>
 <adp-document-viewer id="viewer" endpoint="/adp-sdk"></adp-document-viewer>
 <script type="module">
-  await customElements.whenDefined('adp-document-viewer');
-  const viewer = document.getElementById('viewer');
-  // ref is the viewer reference returned by the processing endpoint. The server checks access separately.
-  // await viewer.load(ref);
+  import "@laiye-adp/web-components/document-viewer";
+
+  const ref = { kind: "extract", id: "YOUR_VIEWER_REFERENCE_ID" };
+  await document.getElementById("viewer").load(ref);
 </script>
 ```
 
-The `adp-viewer-js` component README covers colors, toolbar buttons, navigation, zoom, and events.
+On the review page, import `collaboration-review` and pass the collaboration task ID to `load(taskId)`.
+
+```html
+<adp-collaboration-review id="review" endpoint="/adp-sdk" transport="sdk"></adp-collaboration-review>
+<script type="module">
+  import "@laiye-adp/web-components/collaboration-review";
+
+  await document.getElementById("review").load("YOUR_COLLABORATION_TASK_ID");
+</script>
+```
+
+For navigation, zoom, toolbars, and events, see the [component documentation](https://www.npmjs.com/package/@laiye-adp/web-components).
 
 ### PDF previews and source locations
 

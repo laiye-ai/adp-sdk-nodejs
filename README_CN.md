@@ -242,12 +242,12 @@ HTTP 错误、非成功业务码、无效响应，以及传输中断会抛出 `A
 
 方法签名见 [TypeScript 类型声明](src/index.d.ts)。请求和响应使用 OpenAPI 的 JSON 字段。
 
-## 与 adp-viewer-js 配合
+## 前端组件接入
 
 ### 接入关系
 
 ```text
-浏览器 adp-viewer-js
+浏览器中的文档查看或协同审核组件
   └─ 同源 POST /adp-sdk、GET 原文件/分页图片
        └─ 业务服务：登录、文件/任务权限、查看分发器
             └─ Node.js SDK → ADP OpenAPI
@@ -357,8 +357,6 @@ await sdk({ version: 1, action: 'review.submit',
 
 如果传入自定义 `resolve`，审核动作也会交给该回调处理；业务代码需自行核验任务状态、字段类型和提交内容。分发器仍会执行读取与提交权限检查，并拒绝同一实例内对同一任务的并发提交。
 
-前端可使用 `<adp-collaboration-review endpoint="/adp-sdk" transport="sdk"></adp-collaboration-review>`，再调用 `review.load(taskId)`。组件会使用上述动作加载和提交，并在提交后回查；应用只需把同一路由分发给 `sdk`。
-
 `reviewPreview` 可返回 `{preview, pages, documentPreview}`：`preview` 是 PDF、PNG 或 JPEG 的同源原文描述；`pages` 是与文档页及坐标对应的分页图描述，包括 `page`、`width`、`height` 和 `preview`；Excel 或 Markdown 可返回 `documentPreview: {kind: 'spreadsheet'|'markdown', url, name}`。Excel URL 应返回适配组件的表格清单，图片地址也必须是经过授权的同源地址。未提供预览时仍能查看和编辑审核字段；原文和精确定位需要业务服务提供对应资源。以上 `taskAccess`、`taskFiles` 与资源 GET 路由由宿主实现。
 
 ### HTTP 路由与浏览器
@@ -367,24 +365,39 @@ await sdk({ version: 1, action: 'review.submit',
 | --- | --- |
 | `POST /adp-sdk` | 读取 JSON 和当前登录主体，调用分发器，按 `{ status, body }` 写回 JSON |
 | `GET /adp-sdk?asset=<id>` 或自定义文件路由 | 校验用户对文件/任务的权限，返回真实文件字节和正确的 `Content-Type` |
-| `GET /adp-viewer-js/*` | 提供前端组件静态资源；组件内部相对导入和样式文件也要可访问 |
 
 `authorize` 未通过时返回 404；缺少登录主体时返回 401；请求版本、动作或引用不合法时返回 400。原文件/分页图 GET 不由分发器代理，宿主需单独提供并校验权限。
 
-把 `adp-viewer-js` 发布文件作为同源静态资源，然后在普通 HTML 使用：
+在使用打包工具的前端项目中安装组件库，例如使用 Vite 的项目。
+
+```sh
+npm install @laiye-adp/web-components
+```
+
+文档查看页面导入 `document-viewer`，将业务服务返回的查看引用传给 `load(ref)`。
 
 ```html
-<script type="module" src="/adp-viewer-js/document-viewer.js"></script>
 <adp-document-viewer id="viewer" endpoint="/adp-sdk"></adp-document-viewer>
 <script type="module">
-  await customElements.whenDefined('adp-document-viewer');
-  const viewer = document.getElementById('viewer');
-  // ref 为业务处理接口返回的查看引用；不是浏览器自造的授权凭证。
-  // await viewer.load(ref);
+  import "@laiye-adp/web-components/document-viewer";
+
+  const ref = { kind: "extract", id: "YOUR_VIEWER_REFERENCE_ID" };
+  await document.getElementById("viewer").load(ref);
 </script>
 ```
 
-配色、工具栏按钮、翻页、缩放和事件见 `adp-viewer-js` 组件包中的 README。
+协同审核页面导入 `collaboration-review`，将协同任务 ID 传给 `load(taskId)`。
+
+```html
+<adp-collaboration-review id="review" endpoint="/adp-sdk" transport="sdk"></adp-collaboration-review>
+<script type="module">
+  import "@laiye-adp/web-components/collaboration-review";
+
+  await document.getElementById("review").load("YOUR_COLLABORATION_TASK_ID");
+</script>
+```
+
+翻页、缩放、工具栏和事件见[组件文档](https://www.npmjs.com/package/@laiye-adp/web-components)。
 
 ### PDF 与定位边界
 
