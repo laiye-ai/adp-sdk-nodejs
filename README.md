@@ -8,12 +8,12 @@ The Node.js SDK exposes 36 ADP OpenAPI operations for document processing, file 
 
 - Node.js 22 or later with ES modules. Save examples as `.mjs` files or set `"type": "module"` in your application’s `package.json`.
 - The SDK uses only built-in Node.js functionality at runtime and includes TypeScript declarations.
-- The package name is `@laiye-adp/sdk`. The examples install a local checkout. For its version, see [package.json](package.json).
+- Published package: `@laiye-adp/sdk`. See [package.json](package.json) for the source version.
 
-Install the local directory from your application project.
+Install the SDK in your application project.
 
 ```bash
-npm install /path/to/adp-sdk-nodejs
+npm install @laiye-adp/sdk
 ```
 
 Alternatively, pack the SDK and install the resulting tarball in your application.
@@ -22,7 +22,7 @@ Alternatively, pack the SDK and install the resulting tarball in your applicatio
 # Run this from the root of the SDK repository.
 npm pack
 # Run this from your application directory, using the tarball generated above.
-npm install /path/to/laiye-adp-sdk-0.1.0-beta.1.tgz
+npm install /path/to/laiye-adp-sdk-2.0.0.tgz
 ```
 
 ## Configure the API key and region
@@ -415,3 +415,9 @@ npm test
 ```
 
 A runnable backend and frontend example is in `adp-viewer-js/examples/python-html/`. It demonstrates same-origin integration with a Python service. For Node.js, mount the dispatcher in your own HTTP service as shown above.
+
+## Releases and license
+
+Push a version tag such as `v2.0.1` to test and build the tagged version, publish it to npm, and create a GitHub Release. Run the Release workflow manually to verify a build without publishing.
+
+This SDK is distributed under the [Laiye Commercial License Agreement](LICENSE).

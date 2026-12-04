@@ -8,12 +8,12 @@
 
 - Node.js 22 或以上，使用 ES Modules。示例保存为 `.mjs`，或在业务项目的 `package.json` 中设置 `"type": "module"`。
 - 运行时使用 Node.js 内置能力，无第三方运行依赖；随包提供 TypeScript 声明。
-- 当前仓库包名为 `@laiye-adp/sdk`，版本见 [package.json](package.json)。以下使用本地安装，不能据此判断该版本已发布到 npm。
+- npm 包名为 `@laiye-adp/sdk`，源码版本见 [package.json](package.json)。
 
-在业务项目中安装本地目录：
+在业务项目中安装 SDK。
 
 ```bash
-npm install /path/to/adp-sdk-nodejs
+npm install @laiye-adp/sdk
 ```
 
 也可以先生成分发包，再交给业务项目安装：
@@ -22,7 +22,7 @@ npm install /path/to/adp-sdk-nodejs
 # 在本仓库根目录执行
 npm pack
 # 在业务项目目录执行，路径替换为上一步生成的文件
-npm install /path/to/laiye-adp-sdk-0.1.0-beta.1.tgz
+npm install /path/to/laiye-adp-sdk-2.0.0.tgz
 ```
 
 ## 配置 API Key 与区域
@@ -415,3 +415,9 @@ npm test
 ```
 
 前后端完整可运行案例位于 `adp-viewer-js/examples/python-html/`。该案例用 Python 业务服务说明同源接入关系；Node.js 应按上述分发器接口接入自己的 HTTP 服务。
+
+## 版本发布与许可
+
+推送版本标签（例如 `v2.0.1`）后，GitHub Actions 会运行测试、按标签版本打包、发布到 npm 并创建 GitHub Release。手动运行 Release 工作流可以只验证构建。
+
+本 SDK 采用[来也商业许可](LICENSE)。
