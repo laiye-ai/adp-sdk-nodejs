@@ -124,7 +124,7 @@ const parsed = await client.documents.parse({
 console.log(parsed.data);
 ```
 
-解析用于获取全文、页级 Markdown 和文档结构。按需传入当前 OpenAPI 支持的解析配置；具体模式和文件限制见[接口文档](https://adp-doc.laiye.com/api-reference/adp-api/document-parsing/overview)。
+解析用于获取全文、页级 Markdown 和文档结构。按需传入当前 OpenAPI 支持的解析配置；具体模式和文件限制见[接口文档](https://adp-doc.laiye.com/api-reference/adp-api/document-parsing/recognize-document)。
 
 ### 高速应用抽取与自定义字段抽取
 

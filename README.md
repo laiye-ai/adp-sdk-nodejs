@@ -124,7 +124,7 @@ const parsed = await client.documents.parse({
 console.log(parsed.data);
 ```
 
-Parsing returns full text, page-level Markdown, and document structure. Pass the parsing options supported by the current OpenAPI. For available modes and file limits, see the [parsing reference](https://adp-doc.laiye.com/api-reference/adp-api/document-parsing/overview).
+Parsing returns full text, page-level Markdown, and document structure. Pass the parsing options supported by the current OpenAPI. For available modes and file limits, see the [parsing reference](https://adp-doc.laiye.com/en/api-reference/adp-api/document-parsing/recognize-document).
 
 ### High-speed app extraction and one-off field extraction
 
