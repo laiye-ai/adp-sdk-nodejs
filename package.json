@@ -1,0 +1,11 @@
+{
+  "name": "@laiye-adp/sdk",
+  "version": "0.1.0-beta.1",
+  "description": "Node.js client for the ADP OpenAPI",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "exports": { ".": { "types": "./src/index.d.ts", "import": "./src/client.js" } },
+  "files": ["src"],
+  "scripts": { "test": "node --test" },
+  "license": "MIT"
+}

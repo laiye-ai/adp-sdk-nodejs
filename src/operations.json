@@ -1,0 +1,194 @@
+{
+  "documents": {
+    "parse": {
+      "operationId": "recognizeDocument",
+      "method": "POST",
+      "path": "/app/doc/recognize"
+    },
+    "submitParse": {
+      "operationId": "createDocumentRecognizeTask",
+      "method": "POST",
+      "path": "/app/doc/recognize/create/task"
+    },
+    "getParse": {
+      "operationId": "queryDocumentRecognizeTask",
+      "method": "GET",
+      "path": "/app/doc/recognize/query/task/{task_id}"
+    },
+    "extract": {
+      "operationId": "extractDocument",
+      "method": "POST",
+      "path": "/app/doc/extract"
+    },
+    "submitExtract": {
+      "operationId": "createDocumentExtractTask",
+      "method": "POST",
+      "path": "/app/doc/extract/create/task"
+    },
+    "getExtract": {
+      "operationId": "queryDocumentExtractTask",
+      "method": "GET",
+      "path": "/app/doc/extract/query/task/{task_id}"
+    },
+    "extractDirect": {
+      "operationId": "extractDocumentDirectFast",
+      "method": "POST",
+      "path": "/app/doc/extract/direct-fast"
+    },
+    "convert": {
+      "operationId": "convertDocument",
+      "method": "POST",
+      "path": "/doc/convert"
+    },
+    "submitConversion": {
+      "operationId": "createDocumentConvertTask",
+      "method": "POST",
+      "path": "/doc/convert/create/task"
+    },
+    "getConversion": {
+      "operationId": "queryDocumentConvertTask",
+      "method": "GET",
+      "path": "/doc/convert/query/task/{task_id}"
+    },
+    "classify": {
+      "operationId": "classifyDocument",
+      "method": "POST",
+      "path": "/app/doc/classify"
+    },
+    "submitClassification": {
+      "operationId": "createClassificationTask",
+      "method": "POST",
+      "path": "/app/doc/classify/create/task"
+    },
+    "getClassification": {
+      "operationId": "queryClassificationTask",
+      "method": "GET",
+      "path": "/app/doc/classify/query/task/{task_id}"
+    },
+    "extractRouted": {
+      "operationId": "extractRoutedDocument",
+      "method": "POST",
+      "path": "/app/doc/extract/routed"
+    },
+    "submitRoutedExtraction": {
+      "operationId": "createRoutedExtractionTask",
+      "method": "POST",
+      "path": "/app/doc/extract/routed/create/task"
+    },
+    "getRoutedExtraction": {
+      "operationId": "queryRoutedExtractionTask",
+      "method": "GET",
+      "path": "/app/doc/extract/routed/query/task/{task_id}"
+    },
+    "verifyInvoice": {
+      "operationId": "verifyDomesticInvoice",
+      "method": "POST",
+      "path": "/app/invoice/verify"
+    }
+  },
+  "applications": {
+    "list": {
+      "operationId": "listExtractionApps",
+      "method": "GET",
+      "path": "/app-list"
+    },
+    "create": {
+      "operationId": "createExtractionApp",
+      "method": "POST",
+      "path": "/app-manage/create"
+    },
+    "update": {
+      "operationId": "updateExtractionApp",
+      "method": "POST",
+      "path": "/app-manage/update"
+    },
+    "delete": {
+      "operationId": "deleteExtractionApp",
+      "method": "POST",
+      "path": "/app-manage/delete"
+    },
+    "getConfig": {
+      "operationId": "getExtractionAppConfig",
+      "method": "POST",
+      "path": "/app-manage/config"
+    },
+    "listTemplates": {
+      "operationId": "listExtractionTemplates",
+      "method": "GET",
+      "path": "/app-manage/templates"
+    },
+    "recommendFields": {
+      "operationId": "generateExtractionFieldConfig",
+      "method": "POST",
+      "path": "/app-manage/field-config/generate"
+    },
+    "publishVersion": {
+      "operationId": "publishApplicationVersion",
+      "method": "POST",
+      "path": "/app-manage/version/publish"
+    },
+    "deleteVersion": {
+      "operationId": "deleteExtractionAppVersion",
+      "method": "POST",
+      "path": "/app-manage/version/delete"
+    }
+  },
+  "webhooks": {
+    "listEvents": {
+      "operationId": "listWebhookEvents",
+      "method": "GET",
+      "path": "/webhook/events"
+    },
+    "create": {
+      "operationId": "createWebhook",
+      "method": "POST",
+      "path": "/webhook/create"
+    },
+    "list": {
+      "operationId": "listWebhooks",
+      "method": "GET",
+      "path": "/webhook/list"
+    },
+    "update": {
+      "operationId": "updateWebhook",
+      "method": "POST",
+      "path": "/webhook/update"
+    },
+    "delete": {
+      "operationId": "deleteWebhook",
+      "method": "POST",
+      "path": "/webhook/delete"
+    },
+    "queryLogs": {
+      "operationId": "queryWebhookLogs",
+      "method": "POST",
+      "path": "/webhook/logs"
+    }
+  },
+  "account": {
+    "getPayment": {
+      "operationId": "getUserPayment",
+      "method": "GET",
+      "path": "/user/payment"
+    }
+  },
+  "files": {
+    "upload": {
+      "operationId": "uploadDocFlowFile",
+      "method": "POST",
+      "path": "/open/agentic_engine/laiye/files/upload"
+    }
+  },
+  "collaboration": {
+    "getTask": {
+      "operationId": "getCollaborationTask",
+      "method": "GET",
+      "path": "/collaboration/task/{task_id}"
+    },
+    "submitResult": {
+      "operationId": "updateCollaborationResult",
+      "method": "POST",
+      "path": "/collaboration/result/update"
+    }
+  }
+}
