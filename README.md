@@ -2,27 +2,14 @@
 
 **English** · [简体中文](README_CN.md)
 
-The Node.js SDK exposes 36 ADP OpenAPI operations for document processing, file uploads, app management, human review, webhooks, and account information. Use it directly in your application or expose a viewer endpoint that serves source files, Markdown, and extraction results to `adp-viewer-js`. Both uses can share one service.
+Use the Laiye ADP Node.js SDK to parse documents, extract fields, and manage apps, human reviews, and webhooks.
 
 ## Requirements and installation
 
-- Node.js 22 or later with ES modules. Save examples as `.mjs` files or set `"type": "module"` in your application’s `package.json`.
-- The SDK uses only built-in Node.js functionality at runtime and includes TypeScript declarations.
-- Published package: `@laiye-adp/sdk`. See [package.json](package.json) for the source version.
-
-Install the SDK in your application project.
+Use Node.js 22 or later. Save the examples as `.mjs`, or set `"type": "module"` in `package.json`. TypeScript declarations are included.
 
 ```bash
 npm install @laiye-adp/sdk
-```
-
-Alternatively, pack the SDK and install the resulting tarball in your application.
-
-```bash
-# Run this from the root of the SDK repository.
-npm pack
-# Run this from your application directory, using the tarball generated above.
-npm install /path/to/laiye-adp-sdk-2.0.0.tgz
 ```
 
 ## Configure the API key and region
@@ -124,8 +111,6 @@ console.log(created);
 // await client.applications.delete({ app_id: 'YOUR_APP_ID' });
 ```
 
-Use these operations for your application’s app list, management pages, or background jobs. They can run alongside the viewer endpoint described below.
-
 ### Parse a document
 
 ```js
@@ -194,14 +179,14 @@ If the task is pending, poll with backoff and an overall timeout, using the endp
 
 ### Credit usage and errors
 
-Responses preserve the original OpenAPI JSON envelope and field names, including `code`, `message`, and `data`.
+Responses contain the original OpenAPI fields, including `code`, `message`, and `data`.
 
 ```js
 console.log(extracted.data?.usage);
 // When recorded, usage may include num_pages, credits_consumed, and billing_breakdown.
 ```
 
-Use the values the service returns. Recorded credits reflect usage so far. The bill determines the final charge. Leave missing page counts and credit components unspecified. For a long-running synchronous extraction, increase `timeoutMs` or use an asynchronous endpoint.
+Missing usage fields mean the service did not report those values. The final charge appears on the bill. For long-running extractions, increase `timeoutMs` or use the asynchronous API.
 
 ```js
 import { AdpError } from '@laiye-adp/sdk';
@@ -255,7 +240,7 @@ The SDK also exports the following top-level methods.
 | `normalizeViewerResult(kind, response, preview?, imageUrl?)` | Synchronously return a normalized viewer result while preserving the original OpenAPI response |
 | `createViewerHandler({ authorize, authorizeSubmit?, resolve?, client?, preview?, imageUrl?, reviewPreview? })` | Return an asynchronous `(message, principal) => ({ status, body })` dispatcher |
 
-For parameter and return types, see [src/index.d.ts](src/index.d.ts). Business requests and responses use generic JSON objects. The declarations cover the SDK interface without providing field-by-field models for every endpoint.
+See the [TypeScript declarations](src/index.d.ts) for method signatures. Request and response bodies use the OpenAPI JSON fields.
 
 ## Use the SDK with adp-viewer-js
 
@@ -268,7 +253,7 @@ Browser running adp-viewer-js
             └─ Node.js SDK → ADP OpenAPI
 ```
 
-The browser uses the application’s session. The API key and calls to ADP stay on the backend. Keep your app management, parsing, and extraction routes and mount an additional `/adp-sdk` endpoint for the viewer. The dispatcher works with your existing HTTP framework. Your application starts the server and registers the routes.
+Keep the ADP API key on the server and mount the viewer dispatcher on `/adp-sdk` in your HTTP framework.
 
 ### Store a synchronous result and return a viewer reference
 
@@ -399,7 +384,7 @@ Serve the `adp-viewer-js` package files as same-origin static assets, then use t
 </script>
 ```
 
-For colors, custom buttons, paging, zoom, fit-to-width, and events, see `adp-viewer-js/README.md`. These controls operate in the browser without resubmitting billable tasks.
+The `adp-viewer-js` component README covers colors, toolbar buttons, navigation, zoom, and events.
 
 ### PDF previews and source locations
 
@@ -414,10 +399,6 @@ For precise highlighting across PDF pages, use a custom `resolve` callback to re
 npm test
 ```
 
-A runnable backend and frontend example is in `adp-viewer-js/examples/python-html/`. It demonstrates same-origin integration with a Python service. For Node.js, mount the dispatcher in your own HTTP service as shown above.
-
-## Releases and license
-
-Push a version tag such as `v2.0.1` to test and build the tagged version, publish it to npm, and create a GitHub Release. Run the Release workflow manually to verify a build without publishing.
+## License
 
 This SDK is distributed under the [Laiye Commercial License Agreement](LICENSE).

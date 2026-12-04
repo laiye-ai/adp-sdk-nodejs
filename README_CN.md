@@ -2,27 +2,14 @@
 
 [English](README.md) · **简体中文**
 
-服务端 Node.js 客户端，按 ADP OpenAPI 提供文档处理、文件上传、应用管理、人机协同、Webhook 和账号共 36 项操作。SDK 可独立用于业务逻辑，也可在业务服务中挂载统一查看接口，为 `adp-viewer-js` 提供原文、Markdown 和抽取结果。两种用法可以同时使用。
+使用来也 ADP Node.js SDK 解析文档、抽取字段，以及管理应用、人机协同任务和 Webhook。
 
 ## 环境与安装
 
-- Node.js 22 或以上，使用 ES Modules。示例保存为 `.mjs`，或在业务项目的 `package.json` 中设置 `"type": "module"`。
-- 运行时使用 Node.js 内置能力，无第三方运行依赖；随包提供 TypeScript 声明。
-- npm 包名为 `@laiye-adp/sdk`，源码版本见 [package.json](package.json)。
-
-在业务项目中安装 SDK。
+需要 Node.js 22 或以上版本。将示例保存为 `.mjs`，或在 `package.json` 中设置 `"type": "module"`。SDK 自带 TypeScript 类型声明。
 
 ```bash
 npm install @laiye-adp/sdk
-```
-
-也可以先生成分发包，再交给业务项目安装：
-
-```bash
-# 在本仓库根目录执行
-npm pack
-# 在业务项目目录执行，路径替换为上一步生成的文件
-npm install /path/to/laiye-adp-sdk-2.0.0.tgz
 ```
 
 ## 配置 API Key 与区域
@@ -124,8 +111,6 @@ console.log(created);
 // await client.applications.delete({ app_id: 'YOUR_APP_ID' });
 ```
 
-以上调用可以用于业务系统自己的应用列表、管理页或后台任务，与下文的查看接口互不排斥。
-
 ### 文档解析
 
 ```js
@@ -194,14 +179,14 @@ console.log(current.data?.status, current.data?.usage);
 
 ### 积分用量与错误
 
-响应保留 OpenAPI 原始 JSON envelope，包括 `code`、`message`、`data` 等字段，不额外包装或改名。
+响应保留 OpenAPI 的 `code`、`message`、`data` 等字段。
 
 ```js
 console.log(extracted.data?.usage);
 // 接口有记录时，可能包含 num_pages、credits_consumed、billing_breakdown。
 ```
 
-用量以服务端实际返回为准；已记录积分不是最终实扣，最终扣费以账单为准。接口没有返回的页数或积分分项，SDK 不估算或补零。同步抽取等耗时请求可适当提高 `timeoutMs`，或改用异步接口。
+用量字段可能缺失，表示服务未返回该项。最终扣费以账单为准。耗时较长的抽取可调高 `timeoutMs` 或使用异步接口。
 
 ```js
 import { AdpError } from '@laiye-adp/sdk';
@@ -255,7 +240,7 @@ HTTP 错误、非成功业务码、无效响应，以及传输中断会抛出 `A
 | `normalizeViewerResult(kind, response, preview?, imageUrl?)` | 同步返回查看结果结构，原始 OpenAPI 响应不变 |
 | `createViewerHandler({ authorize, authorizeSubmit?, resolve?, client?, preview?, imageUrl?, reviewPreview? })` | 返回异步 `(message, principal) => ({ status, body })` 分发函数 |
 
-TypeScript 的参数类型和返回类型见 [src/index.d.ts](src/index.d.ts)。业务请求、响应保留通用 JSON 对象类型，不能把声明文件视为每个字段都已生成的强类型模型。
+方法签名见 [TypeScript 类型声明](src/index.d.ts)。请求和响应使用 OpenAPI 的 JSON 字段。
 
 ## 与 adp-viewer-js 配合
 
@@ -268,7 +253,7 @@ TypeScript 的参数类型和返回类型见 [src/index.d.ts](src/index.d.ts)。
             └─ Node.js SDK → ADP OpenAPI
 ```
 
-前端组件不读取 API Key、不直接访问 ADP。业务服务保留自己的应用管理、解析和抽取接口，再挂载一个 `/adp-sdk` 查看入口即可。分发器不绑定 Express 等框架，也不会启动 HTTP 服务或自动注册路由。
+将 ADP API Key 保存在服务端，在现有 HTTP 框架的 `/adp-sdk` 路由中调用查看组件的分发函数。
 
 ### 同步结果：在业务服务保存并注册查看引用
 
@@ -399,7 +384,7 @@ await sdk({ version: 1, action: 'review.submit',
 </script>
 ```
 
-组件的配色、自定义按钮、翻页、缩放、适宽方法和事件，见 `adp-viewer-js/README.md`。它们在浏览器本地操作，不会重新提交收费任务。
+配色、工具栏按钮、翻页、缩放和事件见 `adp-viewer-js` 组件包中的 README。
 
 ### PDF 与定位边界
 
@@ -414,10 +399,6 @@ await sdk({ version: 1, action: 'review.submit',
 npm test
 ```
 
-前后端完整可运行案例位于 `adp-viewer-js/examples/python-html/`。该案例用 Python 业务服务说明同源接入关系；Node.js 应按上述分发器接口接入自己的 HTTP 服务。
-
-## 版本发布与许可
-
-推送版本标签（例如 `v2.0.1`）后，GitHub Actions 会运行测试、按标签版本打包、发布到 npm 并创建 GitHub Release。手动运行 Release 工作流可以只验证构建。
+## 许可
 
 本 SDK 采用[来也商业许可](LICENSE)。
