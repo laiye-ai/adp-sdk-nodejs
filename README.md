@@ -11,6 +11,8 @@ To support workloads of varying scales, ADP SDK offers both synchronous and asyn
 
 From individual document processing API calls to fully integrated intelligent document processing solutions, ADP SDK helps enterprises reduce development effort, simplify system integration, and accelerate the adoption of intelligent document processing across business scenarios.
 
+[Installation](#requirements-and-installation) · [Common operations](#common-operations) · [Method reference](#public-methods) · [Frontend components](#frontend-components)
+
 ## Requirements and installation
 
 Use Node.js 22 or later. Save the examples as `.mjs`, or set `"type": "module"` in `package.json`. TypeScript declarations are included.
