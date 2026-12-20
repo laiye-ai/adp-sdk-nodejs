@@ -14,7 +14,8 @@
   },
   "files": [
     "src",
-    "README_CN.md"
+    "README_CN.md",
+    "LICENSE.docx"
   ],
   "scripts": {
     "test": "node --test"
